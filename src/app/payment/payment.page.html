@@ -1,0 +1,247 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/cart" *ngIf="currentStep === 1"></ion-back-button>
+      <ion-icon name="arrow-back-outline" class="back-icon" *ngIf="currentStep === 2" (click)="prevStep()"></ion-icon>
+    </ion-buttons>
+    <ion-title>Checkout</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="payment-page">
+
+  <div class="stepper-container">
+    <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+      <div class="circle">
+        <ion-icon name="checkmark" *ngIf="currentStep > 1"></ion-icon>
+        <span *ngIf="currentStep === 1">1</span>
+      </div>
+      <div class="label">Delivery</div>
+    </div>
+
+    <div class="line" [class.active-line]="currentStep >= 2"></div>
+
+    <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+      <div class="circle">
+        <ion-icon name="checkmark" *ngIf="currentStep > 2"></ion-icon>
+        <span *ngIf="currentStep <= 2">2</span>
+      </div>
+      <div class="label">Payment</div>
+    </div>
+
+    <div class="line" [class.active-line]="currentStep === 3"></div>
+
+    <div class="step" [class.active]="currentStep === 3">
+      <div class="circle"><span>3</span></div>
+      <div class="label">Success</div>
+    </div>
+  </div>
+
+  <div class="step-content" *ngIf="currentStep === 1">
+
+    <div class="delivery-toggle">
+      <div class="toggle-btn" [class.active]="deliveryType === 'delivery'" (click)="deliveryType = 'delivery'">
+        Delivery
+      </div>
+      <div class="toggle-btn" [class.active]="deliveryType === 'pickup'" (click)="deliveryType = 'pickup'">
+        Pick-up
+      </div>
+    </div>
+
+    <div class="map-wrapper">
+      <div id="map"></div>
+
+      <div class="address-card">
+        <div class="address-info">
+          <h3>Delivery Address</h3>
+          <p>{{currentAddress}}</p>
+        </div>
+        <ion-icon name="create-outline" class="edit-btn" (click)="editAddress()"></ion-icon>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Contact Info</h3>
+      <div class="input-box">
+        <ion-icon name="person-outline"></ion-icon>
+        <input type="text" placeholder="Receiver Name" [(ngModel)]="receiverName">
+      </div>
+
+      <div class="input-box">
+        <ion-icon name="call-outline"></ion-icon>
+        <input type="tel" placeholder="Phone Number" [(ngModel)]="phoneNumber">
+      </div>
+
+      <div class="input-box" *ngIf="deliveryType === 'delivery'">
+        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        <input type="text" placeholder="Note to rider (e.g. leave at lobby)" [(ngModel)]="deliveryNote">
+      </div>
+
+      <div class="input-box" *ngIf="deliveryType === 'pickup'">
+        <ion-icon name="time-outline"></ion-icon>
+        <input type="time" placeholder="Estimated arrival time" [(ngModel)]="pickupTime">
+      </div>
+
+      <div class="input-box" *ngIf="deliveryType == 'pickup'">
+        <ion-icon name="car-outline"></ion-icon>
+        <input type="text" placeholder="Vehicle Plate No. (Curbside pickup)" [(ngModel)]="vehiclePlate">
+      </div>
+    </div>
+  </div>
+  <div class="step-content" *ngIf="currentStep === 2">
+
+    <h3 class="section-title">Voucher & Discount</h3>
+    <div class="voucher-box" (click)="openVoucherModal()">
+      <div class="left-side">
+        <ion-icon name="ticket"></ion-icon>
+        <div class="text-info">
+          <h4 *ngIf="!selectedVoucher">Select a Voucher</h4>
+          <h4 *ngIf="selectedVoucher" [style.color]="selectedVoucher.color">{{selectedVoucher.title}} Applied!</h4>
+          <p *ngIf="selectedVoucher">You saved ${{ discountAmount | number:'1.2-2' }}</p>
+        </div>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+    </div>
+    <h3 class="section-title">Select Payment Method</h3>
+
+    <div class="payment-methods">
+
+      <div class="method-card" [class.selected]="selectedPaymentMethod === 'credit_card'"
+        (click)="selectedPaymentMethod = 'credit_card'">
+        <div class="icon-box" style="color: #4285F4;"><ion-icon name="card"></ion-icon></div>
+        <div class="method-info">
+          <h4>Credit / Debit Card</h4>
+          <p>Visa, MasterCard,JCB</p>
+        </div>
+        <ion-icon name="checkmark-circle" class="check-icon" *ngIf="selectedPaymentMethod === 'credit_card'"></ion-icon>
+        <div class="radio-circle" *ngIf="selectedPaymentMethod !== 'credit_card'"></div>
+      </div>
+
+      <div class="card-details-form" *ngIf="selectedPaymentMethod === 'credit_card'">
+        <div class="method-card" [class.selected]="selectedPaymentMethod === 'credit_card'"
+          (click)="selectedPaymentMethod = 'credit_card'">
+          <div class="icon-box" style="color: #4285F4;"><ion-icon name="card"></ion-icon></div>
+          <div class="method-info">
+            <h4>Credit / Debit Card</h4>
+            <p>Pay securely via Stripe</p>
+          </div>
+          <ion-icon name="checkmark-circle" class="check-icon"
+            *ngIf="selectedPaymentMethod === 'credit_card'"></ion-icon>
+          <div class="radio-circle" *ngIf="selectedPaymentMethod !== 'credit_card'"></div>
+        </div>
+
+
+      </div>
+
+      <div class="method-card" [class.selected]="selectedPaymentMethod === 'paypal'"
+        (click)="selectedPaymentMethod = 'paypal'">
+        <div class="icon-box" style="color: #003087;"><ion-icon name="logo-paypal"></ion-icon></div>
+        <div class="method-info">
+          <h4>Paypal</h4>
+          <p>Redirect to Paypal website</p>
+        </div>
+
+        <ion-icon name="checkmark-circle" class="check-icon" *ngIf="selectedPaymentMethod === 'paypal'"></ion-icon>
+        <div class="radio-circle" *ngIf="selectedPaymentMethod !== 'paypal'"></div>
+      </div>
+
+
+      <div class="method-card" [class.selected]="selectedPaymentMethod === 'cash'"
+        (click)="selectedPaymentMethod = 'cash'">
+        <div class="icon-box" style="color: #8cc63f;"><ion-icon name="cash"></ion-icon></div>
+        <div class="method-info">
+          <h4>Cash on Delievery / Pickup</h4>
+          <p>Pay when you receive the order</p>
+        </div>
+        <ion-icon name="checkmark-circle" class="check-icon" *ngIf="selectedPaymentMethod === 'cash'"></ion-icon>
+        <div class="radio-circle" *ngIf="selectedPaymentMethod !== 'cash'"></div>
+      </div>
+    </div>
+  </div>
+  <div class="step-content success-step" *ngIf="currentStep === 3">
+    <div class="success-animation">
+      <ion-icon name="checkmark-circle"></ion-icon>
+    </div>
+
+    <h2>Payment Successful!</h2>
+    <p class="subtitle">Your order is being processed. We've sent a confirmation to your email.</p>
+
+    <div class="order-receipt">
+      <div class="receipt-row">
+        <span class="label">Subtotal</span>
+        <span class="value">${{ orderTotal | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="receipt-row" *ngIf="selectedVoucher" style="color: #ff3b30;">
+        <span class="label">Discount ({{ selectedVoucher.discount * 100 }}%)</span>
+        <span class="value">-${{ discountAmount | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="receipt-row total">
+        <span class="label">Amount Paid</span>
+        <span class="value">${{ finalTotal | number:'1.2-2' }}</span>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="track-btn" routerLink="/trackorder">Track Order</button>
+      <button class="home-btn" routerLink="/tabs/home">Back to Home</button>
+    </div>
+  </div>
+
+
+
+</ion-content>
+
+<ion-footer class="ion-no-border" *ngIf="currentStep < 3">
+  <div class="bottom-bar">
+    <button class="primary-btn" *ngIf="currentStep === 1" (click)="nextStep()">
+      Next:Payment
+    </button>
+
+    <button class="primary-btn" *ngIf="currentStep === 2" (click)="Paynow()">
+      Pay ${{ finalTotal | number:'1.2-2' }}
+    </button>
+  </div>
+</ion-footer>
+
+<ion-modal [isOpen]="isVoucherModalOpen" (didDismiss)="closeVoucherModal()" initialBreakpoint="0.65"
+  [breakpoints]="[0, 0.65, 0.9]">
+  <ng-template>
+    <ion-header class="ion-no-border">
+      <ion-toolbar>
+        <ion-title>Available Vouchers</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeVoucherModal()">Close</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding" style="--background: #f8f9fa;">
+      <div class="voucher-list">
+
+        <div class="voucher-card" *ngFor="let v of availableVouchers" (click)="applyVoucher(v)">
+          <div class="color-bar" [style.background]="v.color">
+            <span>{{ v.discount * 100 }}%</span>
+          </div>
+          <div class="v-details">
+            <h4>{{ v.title }}</h4>
+            <p>{{ v.description }}</p>
+          </div>
+          <div class="v-radio">
+            <ion-icon name="checkmark-circle" *ngIf="selectedVoucher?.id === v.id" [style.color]="v.color"></ion-icon>
+            <div class="circle" *ngIf="selectedVoucher?.id !== v.id"></div>
+          </div>
+        </div>
+
+        <div class="voucher-card" (click)="applyVoucher({id: 0, title: 'No Voucher', discount: 0})"
+          style="margin-top: 20px;">
+          <div class="v-details" style="padding-left: 20px;">
+            <h4 style="color: #888;">Do not use voucher</h4>
+          </div>
+        </div>
+
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

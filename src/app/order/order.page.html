@@ -1,0 +1,124 @@
+<ion-header class="ion-no-border">
+
+  <ion-toolbar>
+    <ion-title>My Orders</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="selectedTab" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="active">
+        <ion-label>Active</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="past">
+        <ion-label>Past Orders</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+
+
+<ion-content class="order-page">
+
+  <div class="order-list" *ngIf="selectedTab === 'active'">
+
+    <div class="empty-state" *ngIf="activesOrders.length === 0">
+      <ion-icon name="receipt-outline"></ion-icon>
+      <p>No active orders right now.</p>
+    </div>
+
+    <div class="order-card" *ngFor="let order of activesOrders">
+      <div class="card-header">
+        <span class="order-id">#{{order.id}}</span>
+        <span class="status-badge" [class]="order.statusColor">{{order.status}}</span>
+      </div>
+
+      <div class="card-body">
+        <p class="date"><ion-icon name="calendar-outline"></ion-icon>{{order.date}}</p>
+        <p class="items">{{order.items}}</p>
+        <h3 class="total">${{order.total | number:'1.2-2'}}</h3>
+      </div>
+
+      <div class="card-footer">
+        <button class="action-btn outline" routerLink="/contact-store">Contact Store</button>
+        <button class="action-btn fill" routerLink="/trackorder">Track Order</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="order-list" *ngIf="selectedTab === 'past'">
+
+    <div class="empty-state" *ngIf="pastOrders.length === 0">
+      <ion-icon name="receipt-outline"></ion-icon>
+      <p>No past orders yet. Time to grab a drink!</p>
+    </div>
+
+    <div class="order-card" *ngFor="let order of pastOrders">
+      <div class="card-header">
+        <span class="order-id">#{{order.id}}</span>
+        <span class="status-badge" [class]="order.statusColor">{{ order.status}}</span>
+      </div>
+
+      <div class="card-body">
+        <p class="date"><ion-icon name="calendar-outline"></ion-icon>{{order.date}}</p>
+        <p class="items">{{order.items}}</p>
+        <h3 class="total">${{order.total | number:'1.2-2'}}</h3>
+      </div>
+
+      <div class="card-footer">
+        <button class="action-btn outline" (click)="openReceipt(order)">View Receipt</button>
+        <button class="action-btn fill" (click)="reorder(order)">Reorder</button>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-modal [isOpen]="isReceiptModalOpen" (didDismiss)="closeReceipt(false)" initialBreakpoint="0.75"
+  [breakpoints]="[0, 0.75, 1]">
+  <ng-template>
+    <ion-header class="ion-no-border">
+      <ion-toolbar>
+        <ion-title>E-Receipt</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeReceipt(false)" color="medium">Close</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <div class="receipt-section" *ngIf="selectedReceipt">
+
+        <div class="store-header">
+          <ion-icon name="storefront"></ion-icon>
+          <h2>Premium Drink Store</h2>
+          <p>{{ selectedReceipt.date }}</p>
+        </div>
+
+        <hr class="divider dashed">
+
+        <p class="order-id">Order #{{ selectedReceipt.id }}</p>
+
+        <div class="item-list">
+          <div class="item-row">
+            <span class="name">{{ selectedReceipt.items }}</span>
+          </div>
+        </div>
+
+        <hr class="divider dashed">
+
+        <div class="bill-row total-row">
+          <span>Total Paid</span>
+          <span>${{ selectedReceipt.total | number:'1.2-2' }}</span>
+        </div>
+
+        <div class="bill-row payment-method">
+          <span>Order Status</span>
+          <span [class]="selectedReceipt.statusColor" style="font-weight: 800; text-transform: uppercase;">
+            {{ selectedReceipt.status }}
+          </span>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

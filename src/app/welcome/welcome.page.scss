@@ -1,0 +1,76 @@
+.welcome-page {
+    --background: #eef7e1;
+}
+
+.top-section {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef7e1;
+    padding-top: 40px;
+
+    .hero-image {
+        width: 100%;
+
+        object-fit: contain;
+    }
+}
+
+.bottom-section {
+    height: 40vh;
+    background: #ffffff;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    margin-top: -40px;
+    padding: 50px 30px 30px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.03);
+    position: relative;
+    z-index: 10;
+
+    .title {
+        color: #72a823;
+        font-size: 32px;
+        font-weight: 800;
+        text-align: center;
+        line-height: 1.3;
+        margin-top: 0;
+        margin-bottom: 50px;
+    }
+
+    .button-group {
+        display: flex;
+        width: 100%;
+        gap: 15px;
+
+        button {
+            flex: 1;
+            height: 56px;
+            border-radius: 28px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+
+            &:active {
+                transform: scale(0.95);
+            }
+        }
+
+        .btn-solid {
+            background: #8cc63f;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(140, 198, 63, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #8cc63f;
+            border: 2px solid #8cc63f;
+
+        }
+    }
+}

@@ -1,0 +1,128 @@
+.login-page {
+    --background: #fff;
+}
+
+// 1. 顶部背景图与标题
+.top-header {
+    height: 55vh; // 占据屏幕 55% 的高度
+    //  记得把那张抹茶的高清图放进 assets/images 里面哦！
+    background: url('/assets/LoginImage2.jpg') no-repeat center center / cover;
+    padding: 60px 30px;
+    position: relative;
+
+    .welcome-text {
+        margin: 0;
+        font-size: 42px;
+        font-weight: 800;
+        color: #6b8e23; // 设计图里的深橄榄绿
+        line-height: 1.1;
+        letter-spacing: -0.5px;
+    }
+}
+
+// 2. 底部白色表单卡片
+.form-card {
+    position: relative;
+    background: #ffffff;
+    min-height: 45vh; // 占据剩下的高度
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    margin-top: -30px; // 往上提，盖住背景图的底部
+    padding: 50px 30px 40px 30px;
+    z-index: 10;
+    box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.05);
+
+    // 🌟 悬浮圆形按钮
+    .fab-login-btn {
+        position: absolute;
+        top: -35px; // 按钮高度的一半，这样刚好一半在图上，一半在白卡上
+        right: 40px; // 靠右对齐
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: #bceb49; // 亮黄绿色
+        color: #fff;
+        border: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 8px 20px rgba(188, 235, 73, 0.4); // 按钮发光阴影
+        cursor: pointer;
+        transition: 0.2s;
+        z-index: 20;
+
+        ion-icon {
+            font-size: 32px;
+        }
+
+        &:active {
+            transform: scale(0.9); // 点击缩放
+        }
+    }
+
+    .form-title {
+        font-size: 22px;
+        color: #333;
+        font-weight: 600;
+        margin-top: 0;
+        margin-bottom: 30px;
+    }
+
+    // 3. 输入框样式 (极简底边框风格)
+    .input-group {
+        position: relative;
+        margin-bottom: 25px;
+
+        input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #d4e0b3; // 浅绿色底边
+            background: transparent;
+            padding: 15px 0;
+            font-size: 16px;
+            color: #333;
+            outline: none;
+            transition: 0.3s;
+
+            // 输入内容时的下划线变深
+            &:focus {
+                border-bottom: 2px solid #8cc63f;
+            }
+
+            &::placeholder {
+                color: #aaa;
+            }
+        }
+
+        // 密码的小眼睛图标
+        .eye-icon {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 22px;
+            color: #bceb49;
+            cursor: pointer;
+            padding: 10px; // 增加点击区域
+        }
+    }
+
+    // 4. 底部链接
+    .bottom-links {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+
+        .link-text {
+            color: #8cc63f; // 绿色链接
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+
+            &:active {
+                opacity: 0.7;
+            }
+        }
+    }
+}

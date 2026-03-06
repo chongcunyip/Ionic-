@@ -1,0 +1,574 @@
+.payment-page {
+    --background: #f8f9fa;
+}
+
+.back-icon {
+    font-size: 24px;
+    margin-left: 15px;
+    color: #333;
+}
+
+
+//进度条
+
+.stepper-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    margin-bottom: 15px;
+
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+
+        .circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #eee;
+            color: #999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #999;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        &.active {
+            .circle {
+                background: #8cc63f;
+                color: #fff;
+                box-shadow: 0 4px 10px rgba(140, 198, 63, 0.4);
+            }
+
+            .label {
+                color: #333;
+                font-weight: 700;
+            }
+        }
+
+        &.completed {
+            .circle {
+                background: #8cc63f;
+                color: #fff;
+            }
+        }
+    }
+
+    .line {
+        flex: 1;
+        height: 2px;
+        background: #eee;
+        margin: 0 10px;
+        margin-bottom: 20px;
+        transition: background 0.3s;
+
+        &.active-line {
+            background: #8cc63f;
+        }
+    }
+}
+
+
+.step-content {
+    padding: 0 20px;
+
+    .delivery-toggle {
+        display: flex;
+        background: #eef2eb;
+        border-radius: 12px;
+        padding: 4px;
+        margin-bottom: 20px;
+
+        .toggle-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #777;
+            border-radius: 10px;
+            transition: 0.3s;
+
+            &.active {
+                background: #fff;
+                color: #8cc63f;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05)
+            }
+        }
+    }
+
+    .map-wrapper {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 25px;
+        background: #fff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+
+        #map {
+            height: 220px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .address-card {
+            background: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .address-info {
+                h3 {
+                    margin: 0 0 5px 0;
+                    font-size: 16px;
+                    font-weight: 700;
+                    color: #333;
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 13px;
+                    color: #777;
+                }
+            }
+
+            .edit-btn {
+                font-size: 20px;
+                color: #8cc63f;
+                background: #f4f9eb;
+                padding: 8px;
+                border-radius: 10px;
+            }
+        }
+    }
+
+    .form-section {
+        h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+
+            ion-icon {
+                font-size: 20px;
+                color: #aaa;
+                margin-right: 15px;
+            }
+        }
+
+        input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            background: transparent;
+
+            &::placeholder {
+                color: #bbb;
+            }
+        }
+    }
+}
+
+
+ion-footer {
+    background: #f8f9fa;
+
+    .bottom-bar {
+        background: #fff;
+        padding: 15px 25px calc(env(safe-area-inset-bottom) + 15px) 25px;
+        //box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
+        border-top-left-radius: 25px;
+        border-top-right-radius: 25px;
+
+        .primary-btn {
+            width: 100%;
+            background: #8cc63f;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 18px;
+            border-radius: 16px;
+            border: none;
+            transition: 0.2s;
+
+            &:active {
+                opacity: 0.8;
+                transform: scale(0.98);
+            }
+        }
+    }
+}
+
+
+//支付方式
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin: 10px 0 20px 0;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .method-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        border: 2px solid transparent; //默认无边框
+        transition: all 0.2s ease-in-out;
+
+        .icon-box {
+            font-size: 28px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+
+        }
+
+        .method-info {
+            flex: 1;
+
+            h4 {
+                margin: 0 0 4px 0;
+                font-size: 15px;
+                font-weight: 700;
+                color: #333;
+            }
+
+            p {
+                margin: 0;
+                font-size: 12px;
+                color: #888;
+            }
+        }
+
+        .check-icon {
+            font-size: 24px;
+            color: #8cc63f;
+        }
+
+        .radio-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+
+        }
+
+        &.selected {
+            border-color: #8cc63f;
+            background: #fbfdf9;
+        }
+    }
+
+    .card-details-form {
+        background: #fff;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        margin-top: -5px;
+        margin-bottom: 10px;
+        border: 1px solid #f0f0f0;
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+
+            input {
+                border: none;
+                outline: none;
+                width: 100%;
+                background: transparent;
+                font-size: 14px;
+                font-weight: 500;
+                color: #333;
+
+                &::placeholder {
+                    color: #bbb;
+                }
+            }
+
+            ion-icon {
+                font-size: 22px;
+            }
+        }
+
+        .row-inputs {
+            display: flex;
+            gap: 12px;
+
+            .input-box {
+                flex: 1;
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+//success样式
+.success-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 30px;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+
+    .success-animation {
+        ion-icon {
+            font-size: 90px;
+            color: #8cc63f;
+            filter: drop-shadow(0 10px 20px rgba(140, 198, 63, 0.3));
+            margin-bottom: 15px;
+        }
+    }
+
+    h2 {
+        font-size: 24px;
+        font-weight: 800;
+        color: #333;
+        margin: 0 0 10px 0;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        color: #777;
+        line-height: 1.5;
+        margin: 0 0 30px 0;
+        padding: 0 20px;
+    }
+
+    .order-receipt {
+        width: 100%;
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+        border: 1px dashed #e0e0e0;
+        margin-bottom: 40px;
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+
+            .label {
+                font-size: 14px;
+                color: #888;
+            }
+
+            .value {
+                font-size: 14px;
+                font-weight: 600;
+                color: #333;
+            }
+
+            &.total {
+                margin-bottom: 0;
+                padding-top: 15px;
+                border-top: 1px solid #f0f0f0;
+
+                .label,
+                .value {
+                    font-size: 16px;
+                    font-weight: 800;
+                    color: #8cc63f;
+                }
+            }
+        }
+    }
+
+    .action-buttons {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        button {
+            width: 100%;
+            padding: 18px 0;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+
+            &:active {
+                transform: scale(0.98);
+            }
+        }
+
+        .track-btn {
+            background: #8cc63f;
+            color: white;
+            border: none;
+            box-shadow: 0 8px 20px rgba(140, 198, 63, 0.25);
+        }
+
+        .home-btn {
+            background: transparent;
+            color: #8cc63f;
+            border: 2px solid #8cc63f;
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.voucher-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px dashed #8cc63f;
+    border-radius: 16px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(140, 198, 63, 0.1);
+    cursor: pointer;
+
+    .left-side {
+        display: flex;
+        align-items: center;
+
+        ion-icon {
+            font-size: 28px;
+            color: #8cc63f;
+            margin-right: 15px;
+            transform: rotate(-45deg);
+        }
+
+        .text-info {
+            h4 {
+                margin: 0 0 3px 0;
+                font-size: 15px;
+                font-weight: 700;
+                color: #333;
+            }
+
+            p {
+                margin: 0;
+                font-size: 12px;
+                color: #ff3b30;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .arrow {
+        color: #aaa;
+        font-size: 20px;
+    }
+}
+
+
+.voucher-list {
+    .voucher-card {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        position: relative;
+        cursor: pointer;
+
+
+        .color-bar {
+            width: 80px;
+            align-self: stretch;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 900;
+            font-size: 20px;
+            border-right: 2px dashed rgba(255, 255, 255, 0.5);
+        }
+
+        .v-details {
+            flex: 1;
+            padding: 20px 15px;
+
+            h4 {
+                margin: 0 0 5px 0;
+                font-size: 16px;
+                font-weight: 800;
+                color: #333;
+            }
+
+            p {
+                margin: 0;
+                font-size: 13px;
+                color: #888;
+            }
+        }
+
+        .v-radio {
+            padding-right: 20px;
+
+            ion-icon {
+                font-size: 28px;
+            }
+
+            .circle {
+                width: 24px;
+                height: 24px;
+                border: 2px solid #ddd;
+                border-radius: 50%;
+            }
+        }
+    }
+}

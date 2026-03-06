@@ -1,0 +1,60 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/order"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Contact Store</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="contact-page">
+
+  <div class="store-banner">
+    <div class="banner-bg"></div>
+    <div class="store-info ">
+      <div class="logo-box">
+        <ion-icon name="storefront"></ion-icon>
+      </div>
+
+      <h2>Premium Drink Store</h2>
+      <p class="status"><span class="dot"></span>Open Now • Closes at 22:00 </p>
+      <p class="address">123,Sunway Velocity,Cheras,kuala Lumpur</p>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <a href="tel:+60123456789" class="action-btn call">
+      <ion-icon name="call"></ion-icon>
+      <span>Call Us</span>
+    </a>
+    <div class="action-btn chat">
+      <ion-icon name="logo-whatsapp"></ion-icon>
+      <span>WhatsApp</span>
+    </div>
+    <div class="action-btn email">
+      <ion-icon name="mail"></ion-icon>
+      <span>Email</span>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Send us a message</h3>
+    <p class="subtitle">Got a problem with your order? Let us know!</p>
+
+    <div class="input-box">
+      <ion-icon name="person-outline"></ion-icon>
+      <input type="text" placeholder="Your Name" [(ngModel)]="userName">
+    </div>
+
+    <div class="input-box">
+      <ion-icon name="mail-outline"></ion-icon>
+      <input type="email" placeholder="Email Address" [(ngModel)]="userEmail">
+    </div>
+
+    <div class="textarea-box">
+      <textarea rows="4" placeholder="How can we help you?" [(ngModel)]="message"></textarea>
+    </div>
+
+    <button class="submit-btn" (click)="sendMessage()">Send Message</button>
+  </div>
+</ion-content>

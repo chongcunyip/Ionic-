@@ -1,0 +1,78 @@
+<ion-content class="detail-page">
+
+  <div class="top-green-section">
+    <div class="bg-circle"></div>
+
+    <div class="custom-nav">
+      <ion-icon name="arrow-back-outline" (click)="goBack()"></ion-icon>
+      <ion-icon name="bag-handle-outline"></ion-icon>
+    </div>
+
+    <div class="main-info">
+      <h1>{{product.name}}</h1>
+      <p>{{product.subtitle}}</p>
+      <div class="price"><span>¥</span>{{displayPrice}}</div>
+    </div>
+  </div>
+
+  <div class="bottom-white-sheet slide-up-sheet">
+
+    <div class="hero-image">
+      <img [src]="product.image" alt="drink">
+    </div>
+
+    <h2 class="section-title">Particulars</h2>
+    <p class="description">{{product.description}}</p>
+
+    <div class="rating-remark-row">
+
+      <div class="rating">
+        <ion-icon name="star" *ngFor="let i of [1,2,3,4,5]"></ion-icon>
+      </div>
+
+      <div class="remark-badge" *ngIf="noteText">
+        Remark : &nbsp;<span>{{noteText}}</span>
+      </div>
+
+    </div>
+
+    <div class="options-row">
+      <div class="option-box" *ngFor="let opt of options" [class.active-option]="opt.isSelected"
+        (click)="toggleOption(opt)">
+        <ion-icon [name]="opt.icon"></ion-icon>
+        <span>{{opt.label}}</span>
+      </div>
+    </div>
+
+    <div class="quantity-row">
+      <h2 class="section-title" style="margin:0;">Quantity</h2>
+
+      <div class="qty-selector">
+        <ion-icon name="remove" (click)="decreaseQuantity()"></ion-icon>
+        <span>{{quantity}}</span>
+        <ion-icon name="add" (click)="increaseQuantity()"></ion-icon>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <div class="bottom-action-bar">
+
+    <ion-icon id="open-remark-alert" name="create-outline" class="action-icon" [class.active-note]="noteText !== ''">
+    </ion-icon>
+
+    <ion-icon [name]="isFavorite ? 'heart' : 'heart-outline'" class="action-icon" [class.active-heart]="isFavorite"
+      (click)="toggleFavorite()">
+    </ion-icon>
+
+    <button class="buy-btn" (click)="addToCart()">Add To Cart</button>
+  </div>
+</ion-footer>
+
+<ion-alert trigger="open-remark-alert" header="Add Remarks" message="Tell us your preferences." [inputs]="alertInputs"
+  [buttons]="alertButtons">
+</ion-alert>

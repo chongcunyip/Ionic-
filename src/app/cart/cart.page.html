@@ -1,0 +1,86 @@
+<ion-content class="cart-page">
+
+  <div class="page-container">
+
+
+
+    <div class="header-section">
+      <h1>Shopping cart</h1>
+      <p *ngIf="cartItems.length > 0">A total of {{totalPieces}} Pieces</p>
+      <p *ngIf="cartItems.length === 0">Your cart is empty</p>
+    </div>
+
+    <div class="empty-state" *ngIf="cartItems.length === 0">
+      <ion-icon name="cube-outline"></ion-icon>
+      <h2>It feels empty here...</h2>
+      <p>Looks like you haven't added anything to your cart yet.<br>Browse our products and find something you like!</p>
+    </div>
+
+    <div class="cart-list" *ngIf="cartItems.length > 0">
+
+      <div class="cart-item" *ngFor="let item of cartItems">
+
+        <div class="item-img-box" [style.background]="item.bg">
+          <img [src]="item.image" alt="drink">
+        </div>
+
+        <div class="item-info">
+          <h3>{{item.name}}</h3>
+          <p>{{item.subtitle}}</p>
+
+          <div class="tags-container">
+            <div class="remark-tag text-remark" *ngIf="item.remark">
+              Remark:&nbsp;<span>{{item.remark}}</span>
+            </div>
+
+            <div class="remark-tag option-remark" *ngFor="let opt of item.selectedOptions">
+              <ion-icon [name]="opt.icon"></ion-icon> <span>{{opt.label}}</span>
+            </div>
+          </div>
+
+          <div class="price"><span>¥</span> {{item.price}}</div>
+        </div>
+
+        <div class="quantity-control">
+          <ion-icon name="add" (click)="increase(item)"></ion-icon>
+          <span>{{item.quantity}}</span>
+          <ion-icon name="remove" (click)="decrease(item)"></ion-icon>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border" *ngIf="cartItems.length > 0">
+  <div class="order-summary-wrapper">
+
+    <h3 class="summary-title">Order summary</h3>
+
+    <div class="summary-list">
+      <div class="summary-row">
+        <span class="label">Total item</span>
+        <span class="value">{{totalPieces}}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Order</span>
+        <span class="value">¥{{totalPrice}}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Delivery free</span>
+        <span class="value">¥0</span>
+      </div>
+    </div>
+
+    <div class="summary-row total-row">
+      <span class="label">Total</span>
+      <span class="value">¥{{totalPrice}}</span>
+    </div>
+
+    <button class="checkout-btn" routerLink="/payment">
+      Check out
+    </button>
+
+  </div>
+</ion-footer>

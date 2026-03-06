@@ -1,0 +1,105 @@
+.register-page {
+    --background: #fff;
+}
+
+.container {
+    padding: 10px 30px 40px 30px;
+    display: flex;
+    flex-direction: column;
+
+    .header-text {
+        margin-bottom: 35px;
+
+        .title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #333;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #888;
+            margin: 0;
+        }
+    }
+
+    .input-group {
+        position: relative;
+        width: 100%;
+        margin-bottom: 22px;
+
+        input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #e0e0e0;
+            background: transparent;
+            padding: 12px 40px 12px 5px;
+            font-size: 16px;
+            color: #333;
+            outline: none;
+            transition: 0.3s;
+
+            &:focus {
+                border-bottom: 2px solid #8cc63f;
+            }
+
+            &::placeholder {
+                color: #bbb;
+            }
+        }
+
+        .eye-icon {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 22px;
+            color: #bceb49;
+            cursor: pointer;
+            padding: 10px;
+        }
+    }
+
+
+    .submit-btn {
+        width: 100%;
+        background: #8cc63f;
+        color: white;
+        font-weight: bold;
+        font-size: 16px;
+        padding: 18px 0;
+        border: none;
+        box-shadow: 0 8px 20px rgba(140, 198, 63, 0.3);
+        transition: 0.2s;
+        margin-top: 25px;
+        margin-bottom: 25px;
+
+
+        &:active {
+            transform: scale(0.96);
+            box-shadow: none;
+        }
+    }
+
+    .bottom-links {
+        text-align: center;
+        font-size: 14px;
+
+        .text {
+            color: #888;
+        }
+
+        .link-text {
+            color: #8cc63f;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+
+            &:active {
+                opacity: 0.7;
+            }
+        }
+    }
+}

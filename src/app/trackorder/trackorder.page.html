@@ -1,0 +1,112 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Track Order</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="track-page" [fullscreen]="true">
+
+  <div id="track-map"></div>
+
+  <div class="bottom-panel">
+    <div class="drag-handle"></div>
+
+    <h2 class="eta-title">Arriving in <span>15 mins</span></h2>
+    <p class="eta-subtitle">Your rider is on the way to you.</p>
+
+    <div class="rider-info">
+      <img src="https://i.pravatar.cc/150?img=11" alt="Rider" class="avatar">
+      <div class="details">
+        <h4>Alex Johnson</h4>
+        <p>BKE 1234 • Honda Dash</p>
+      </div>
+      <div class="actions">
+        <button class="icon-btn"><ion-icon name="call"></ion-icon></button>
+        <button class="icon-btn"><ion-icon name="chatbubble-ellipses"></ion-icon></button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="timeline">
+      <div class="step completed">
+        <div class="dot"><ion-icon name="checkmark"></ion-icon></div>
+        <div class="content">
+          <h4>Order Placed</h4>
+          <p>{{ timePlaced }}</p>
+        </div>
+      </div>
+
+      <div class="step completed">
+        <div class="dot"><ion-icon name="checkmark"></ion-icon></div>
+        <div class="content">
+          <h4>Preparing Order</h4>
+          <p>{{ timePreparing }}</p>
+        </div>
+      </div>
+
+      <div class="step active">
+        <div class="dot"><ion-icon name="bicycle"></ion-icon></div>
+        <div class="content">
+          <h4>On the Way</h4>
+          <p>{{ timeOnTheWay }}</p>
+        </div>
+      </div>
+
+      <div class="step pending">
+        <div class="dot"></div>
+        <div class="content">
+          <h4>Delivered</h4>
+          <p>Estimated {{ timeDelivered }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="divider dashed">
+
+  <div class="receipt-section">
+    <h3>Order Summary</h3>
+    <p class="order-id">Order #{{ orderNumber }}</p>
+
+    <div class="item-list">
+      <div class="item-row" *ngFor="let item of orderItems">
+        <span class="qty">{{ item.quantity }}x</span>
+        <span class="name">{{ item.name }}</span>
+        <span class="price">${{ item.price | number:'1.2-2' }}</span>
+      </div>
+    </div>
+
+    <hr class="divider dashed">
+
+    <div class="bill-row">
+      <span>Subtotal</span>
+      <span>${{ subtotal | number:'1.2-2' }}</span>
+    </div>
+    <div class="bill-row">
+      <span>Delivery Fee</span>
+      <span>${{ deliveryFee | number:'1.2-2' }}</span>
+    </div>
+    <div class="bill-row">
+      <span>Tax (6%)</span>
+      <span>${{ tax | number:'1.2-2' }}</span>
+    </div>
+
+    <hr class="divider">
+
+    <div class="bill-row total-row">
+      <span>Total</span>
+      <span>${{ total | number:'1.2-2' }}</span>
+    </div>
+
+    <div class="bill-row payment-method">
+      <span>Payment Method</span>
+      <span>{{ paymentMethod }}</span>
+    </div>
+  </div>
+
+
+</ion-content>

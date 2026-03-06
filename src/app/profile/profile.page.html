@@ -1,0 +1,82 @@
+<ion-content class="profile-page" [fullscreen]="true">
+
+  <div class="header-section">
+    <div class="top-icons">
+      <ion-icon name="copy-outline"></ion-icon>
+    </div>
+
+    <div class="user-info">
+      <div class="avatar-container">
+        <img [src]="avatarUrl" alt="User Avatar">
+        <div class="vip-badge">
+          <ion-icon name="diamond"></ion-icon> VIP
+        </div>
+      </div>
+      <h2 class="user-name">{{ userName }}</h2>
+    </div>
+
+    <div class="curve-bg"></div>
+  </div>
+
+  <div class="stats-card">
+    <div class="stat-item">
+      <h3><span>$</span>{{ balance }}</h3>
+      <p>Balance</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="stat-item">
+      <div class="icon-box">
+        <ion-icon name="wallet"></ion-icon>
+      </div>
+      <p>My Wallet</p>
+    </div>
+  </div>
+
+  <div class="menu-list">
+    <div class="wishlist-section">
+      <div class="menu-item" style="border-bottom: none; margin-bottom: 0;">
+        <ion-icon name="heart" class="left-icon" style="color: #ff3b30;"></ion-icon>
+        <span>My Wishlist ({{ wishlistItems.length || 0 }})</span>
+        <ion-icon name="chevron-down-outline" class="right-icon"></ion-icon>
+      </div>
+
+      <div class="empty-state" *ngIf="wishlistItems?.length === 0">
+        <p>Your wishlist is empty. Go add some favorites!</p>
+      </div>
+
+      <div class="wishlist-grid" *ngIf="wishlistItems && wishlistItems.length > 0">
+        <div class="wish-card" *ngFor="let item of wishlistItems">
+          <img [src]="item.image || 'assets/images/default.jpg'" alt="product">
+
+          <div class="wish-info">
+            <h4>{{ item.name }}</h4>
+            <p>${{ item.price | number:'1.2-2' }}</p>
+          </div>
+
+          <ion-icon name="trash-outline" class="delete-btn" (click)="removeFromWishlist(item)"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <ion-icon name="create-outline" class="left-icon"></ion-icon>
+      <span>Purchase record</span>
+      <ion-icon name="chevron-forward-outline" class="right-icon"></ion-icon>
+    </div>
+
+    <div class="menu-item">
+      <ion-icon name="notifications-outline" class="left-icon"></ion-icon>
+      <span>Notice</span>
+      <ion-icon name="chevron-forward-outline" class="right-icon"></ion-icon>
+    </div>
+
+    <div class="menu-item" (click)="logout()">
+      <ion-icon name="log-out-outline" class="left-icon" style="color: #dc3545;"></ion-icon>
+      <span style="color: #dc3545;">Logout</span>
+      <ion-icon name="chevron-forward-outline" class="right-icon"></ion-icon>
+    </div>
+  </div>
+
+</ion-content>

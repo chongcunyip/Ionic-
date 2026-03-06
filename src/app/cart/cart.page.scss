@@ -1,0 +1,285 @@
+.cart-page {
+    --background: #ffffff;
+}
+
+.page-container {
+    padding: 40px 20px 20px;
+}
+
+.header-section {
+
+    padding: 0;
+    margin-bottom: 15px;
+
+    h1 {
+        font-size: 34px;
+        font-weight: 800;
+        color: #2b3024;
+        margin: 0 0 8px 0;
+    }
+
+    p {
+        font-size: 15px;
+        color: #999;
+        margin: 0;
+    }
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 55vh;
+    text-align: center;
+    padding: 0 15px;
+
+    ion-icon {
+        font-size: 80px;
+        color: #c4c4c4;
+        margin-bottom: 20px;
+
+    }
+
+    h2 {
+        font-size: 20px;
+        color: #888;
+        margin: 0 0 15px 0;
+        font-weight: 500;
+    }
+
+    p {
+        font-size: 15px;
+        color: #a0a0a0;
+        line-height: 1.6;
+        margin: 0;
+    }
+}
+
+
+.cart-list {
+    padding: 10px 0px 280px 0px;
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+
+        // 左侧图片框
+        .item-img-box {
+            width: 90px;
+            height: 90px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            position: relative; // 为杯子的悬浮做准备
+
+            img {
+                width: 65px;
+                height: 105px; // 高度比盒子大，营造突破边界的感觉
+                object-fit: contain;
+                margin-top: -15px; // 向上偏移，露出一截
+                filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.15));
+            }
+        }
+
+        // 中间信息
+        .item-info {
+            flex: 1;
+
+            h3 {
+                font-size: 18px;
+                font-weight: bold;
+                color: #333;
+                margin: 0 0 6px 0;
+            }
+
+            p {
+                font-size: 13px;
+                color: #b0b0b0;
+                margin: 0 0 10px 0;
+                margin: 0 0 8px 0;
+            }
+
+            .tags-container {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px; // 标签之间的间距
+                margin-bottom: 10px;
+
+                .remark-tag {
+                    display: inline-flex;
+                    align-items: center;
+                    font-size: 11px;
+                    font-weight: bold;
+                    padding: 4px 8px;
+                    border-radius: 8px;
+
+                    ion-icon {
+                        font-size: 12px;
+                        margin-right: 4px;
+                    }
+
+                    // 手动备注的样式 (浅黄)
+                    &.text-remark {
+                        background: #fff8e1;
+                        color: #ffb300;
+                    }
+
+                    // 快捷选项的样式 (浅绿)
+                    &.option-remark {
+                        background: #f4f9eb;
+                        color: #8cc63f;
+                    }
+                }
+            }
+
+            .price {
+                font-size: 16px;
+                font-weight: bold;
+                color: #8cc63f; // 主题绿
+
+                span {
+                    font-size: 12px;
+                    margin-right: 2px;
+                }
+            }
+        }
+
+        // 右侧纵向加减器
+        .quantity-control {
+            display: flex;
+            flex-direction: column; // 核心：垂直排列
+            align-items: center;
+            justify-content: center;
+            gap: 12px; // 按钮之间的间距
+
+            ion-icon {
+                font-size: 16px;
+                color: #aaa;
+                cursor: pointer;
+                padding: 5px; // 增大点击区域
+            }
+
+            span {
+                font-size: 16px;
+                font-weight: bold;
+                color: #333;
+            }
+        }
+    }
+}
+
+
+
+@keyframes slideUpCard {
+    0% {
+        transform: translateY(100%);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+ion-footer {
+    background: transparent;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+
+
+    animation: slideUpCard 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+
+    .order-summary-wrapper {
+        background: #ffffff;
+        box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.08);
+        border-top-left-radius: 30px;
+        border-top-right-radius: 30px;
+
+        padding: 30px 25px calc(env(safe-area-inset-bottom) + 20px) 25px;
+
+        .summary-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin: 0 0 20px 0;
+        }
+
+        .summary-list {
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 12px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+
+                .label {
+                    font-size: 14px;
+                    color: #888;
+                }
+
+                .value {
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: #333;
+                }
+            }
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+
+            .label {
+                font-size: 16px;
+                font-weight: 700;
+                color: #333;
+            }
+
+            .value {
+                font-size: 20px;
+                font-weight: 800;
+                color: #333;
+            }
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #8cc63f;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 18px 0;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+
+
+            &:active {
+                opacity: 0.8;
+                transform: scale(0.98);
+            }
+        }
+    }
+}

@@ -1,0 +1,51 @@
+<ion-content [fullscreen]="true" [style.--background]="currentData?.themeBg" class="smooth-background">
+  <div class="content-wrapper">
+
+    <div class="header">
+      <h1>Drink</h1>
+      <ion-icon name="grid-outline"></ion-icon>
+    </div>
+
+    <div class="top-nav">
+      <div class="nav-item" *ngFor="let cat of categories" [class.active]="activeCategory === cat"
+        (click)="changeCategory(cat)">
+        {{cat}}
+        <div class="dot" *ngIf="activeCategory === cat"></div>
+      </div>
+    </div>
+
+    <div class="hero-slider" (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
+      <div class="slider-item" *ngFor="let Drink of currentData?.featured">
+
+        <div class="slider-content-wrapper" [style.background]="Drink.cardBackground">
+
+          <div class="item-info">
+            <h2>{{Drink.title}}</h2>
+            <p>{{Drink.subtitle}}</p>
+            <div class="price">$ {{Drink.price}}</div>
+          </div>
+
+          <div class="item-img-container">
+            <img class="item-img" [src]="Drink.image" alt="Drink">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>New Products</h2>
+      <span class="more-btn">More</span>
+    </div>
+
+    <div class="product-scroll">
+      <div class="product-card" *ngFor="let pair of currentData?.products" [style.background]="pair.background">
+        <div class="products-images">
+          <img [src]="pair.image" alt="pair">
+        </div>
+        <div class="product-name">{{pair.name}}</div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

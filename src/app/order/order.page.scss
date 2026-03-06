@@ -1,0 +1,226 @@
+.order-page {
+    --background: #f8f9fa;
+}
+
+ion-segment {
+    background: #fff;
+    padding: 0 15px;
+    --background: #fff;
+}
+
+ion-segment-button {
+    --color: #888;
+    --color-checked: #8cc63f;
+    --indicator-color: #8cc63f;
+    font-weight: 600;
+    text-transform: capitalize;
+    font-size: 15px;
+}
+
+.order-list {
+    padding: 15px;
+
+    .empty-state {
+        text-align: center;
+        margin-top: 60px;
+        color: #aaa;
+
+        ion-icon {
+            font-size: 60px;
+            color: #e0e0e0;
+            margin-bottom: 15px;
+        }
+    }
+
+    .order-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #f5f5f5;
+            padding-bottom: 12px;
+
+            .order-id {
+                font-weight: 700;
+                font-size: 15px;
+                color: #333;
+            }
+
+            .status-badge {
+                padding: 5px 12px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 700;
+
+                &.primary {
+                    background: #eef5e6;
+                    color: #8cc63f;
+                }
+
+                &.success {
+                    background: #eef9f0;
+                    color: #28a745;
+                }
+
+                &.danger {
+                    background: #fcebeb;
+                    color: #dc3545;
+                }
+            }
+        }
+    }
+
+    .card-body {
+        .date {
+            font-size: 13px;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 0 0 8px 0;
+        }
+
+        .items {
+            font-size: 14px;
+            color: #555;
+            margin: 0 0 12px 0;
+            line-height: 1.4;
+        }
+
+        .total {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: #333;
+        }
+    }
+
+    .card-footer {
+        display: flex;
+        gap: 12px;
+
+        .action-btn {
+            flex: 1;
+            padding: 12px 0;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+
+            &:active {
+                transform: scale(0.98);
+            }
+
+            &.outline {
+                background: transparent;
+                border: 1px solid #e0e0e0;
+                color: #666;
+            }
+
+            &.fill {
+                background: #8cc63f;
+                border: none;
+                color: #fff;
+                box-shadow: 0 4px 10px rgba(140, 198, 63, 0.25);
+            }
+        }
+    }
+}
+
+.store-header {
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 10px;
+
+    ion-icon {
+        font-size: 45px;
+        color: #8cc63f;
+        background: #eef5e6;
+        padding: 15px;
+        border-radius: 50%;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        margin: 0 0 5px 0;
+        font-weight: 800;
+        font-size: 20px;
+        color: #333;
+    }
+
+    p {
+        margin: 0;
+        color: #888;
+        font-size: 13px;
+    }
+}
+
+.divider.dashed {
+    border: none;
+    border-bottom: 2px dashed #e0e0e0;
+    background: transparent;
+    height: 0;
+    margin: 20px 0;
+}
+
+.receipt-section {
+    padding: 10px;
+
+    .order-id {
+        font-size: 14px;
+        color: #888;
+        margin: 0 0 15px 0;
+        text-align: center;
+    }
+
+    .item-list {
+        margin-bottom: 15px;
+
+        .item-row {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.5;
+            text-align: center;
+            font-weight: 600;
+        }
+    }
+
+    .bill-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #777;
+        margin-bottom: 12px;
+
+        &.total-row {
+            font-size: 22px;
+            font-weight: 800;
+            color: #333;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        &.payment-method {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 5px;
+
+
+            .success {
+                color: #28a745;
+            }
+
+            .danger {
+                color: #dc3545;
+            }
+        }
+    }
+}

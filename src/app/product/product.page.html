@@ -1,0 +1,51 @@
+<ion-content class="venus-products">
+
+  <div class="page-container">
+
+    <div class="header-top">
+      <h1>Menu</h1>
+      <ion-icon name="chatbox-ellipses-outline" class="msg-icon"></ion-icon>
+    </div>
+
+    <div class="search-bar">
+      <ion-icon name="search-outline"></ion-icon>
+      <input type="text" placeholder="Cola">
+    </div>
+
+    <div class="category-tabs">
+      <div class="tab-item" *ngFor="let cat of categories" [class.active]="activeCategory === cat"
+        (click)="changeCategory(cat)">
+        {{ cat }}
+      </div>
+    </div>
+
+    <div class="recommend-scroll">
+      <div class="drink-card" *ngFor="let drink of recommendedProducts" (click)="gotoDetails(drink)">
+        <div class="drink-img">
+          <img [src]="drink.image" alt="{{drink.title}}">
+        </div>
+        <div class="drink-name">{{drink.title}}</div>
+      </div>
+    </div>
+
+    <div class="list-section">
+      <h2 class="section-title">Will buy</h2>
+
+      <div class="list-item" *ngFor="let item of regularProducts" (click)="gotoDetails(item)">
+        <div class="item-img-box">
+          <img [src]="item.image" alt="{{item.title}}">
+        </div>
+
+        <div class="item-info">
+          <h3>{{item.title}}</h3>
+          <p>{{item.description}}</p>
+        </div>
+
+        <div class="item-price">
+          <span class="currency">$</span>{{item.price}}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

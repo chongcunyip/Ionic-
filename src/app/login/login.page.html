@@ -1,0 +1,33 @@
+<ion-content class="login-page" [fullscreen]="true">
+
+  <div class="top-header">
+    <h1 class="welcome-text">Welcome<br>back</h1>
+  </div>
+
+  <div class="form-card">
+
+    <button class="fab-login-btn" (click)="login()">
+      <ion-icon name="arrow-forward-outline"></ion-icon>
+    </button>
+
+    <h2 class="form-title">Please Sign In</h2>
+
+    <div class="input-group">
+      <input type="text" placeholder="Username" [(ngModel)]="username">
+    </div>
+
+    <div class="input-group">
+      <input [type]="showPassword ? 'text' : 'password'" placeholder="Password" [(ngModel)]="password">
+
+      <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'" class="eye-icon" (click)="togglePassword()">
+      </ion-icon>
+    </div>
+
+    <div class="bottom-links">
+      <a class="link-text" routerLink="/forgotpassword">Forgot password?</a>
+      <a class="link-text" routerLink="/register">Sign up</a>
+    </div>
+
+  </div>
+
+</ion-content>
