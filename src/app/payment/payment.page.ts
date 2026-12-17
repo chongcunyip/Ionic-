@@ -104,7 +104,7 @@ export class PaymentPage implements OnInit {
 
     this.route.queryParams.subscribe(params => {
 
-      if (params['status'] === 'success') {
+      if (params['status'] === 'succes') {
 
         this.currentStep = 3;
 
